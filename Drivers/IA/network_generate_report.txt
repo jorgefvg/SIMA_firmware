@@ -1,0 +1,156 @@
+Neural Network Tools for STM32 family v1.7.0 (stm.ai v8.1.0-19520)
+Created date          : 2026-03-23 17:28:20
+Parameters            : generate --model /tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/modelo_confort.onnx --allocate-inputs --allocate-outputs --optimization balanced --target stm32f4 --series stm32f4 --name network --workspace /tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/workspace --output /tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output
+
+Exec/report summary (generate)
+-------------------------------------------------------------------------------------------------------
+model file         :   /tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/modelo_confort.onnx
+type               :   onnx
+c_name             :   network
+compression        :   lossless
+options            :   allocate-inputs, allocate-outputs
+optimization       :   balanced
+target/series      :   stm32f4
+workspace dir      :   /tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/workspace
+output dir         :   /tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output
+model_fmt          :   undefined
+model_name         :   modelo_confort
+model_hash         :   0e74d4d87418a1ea87b92430839c1cd0
+params #           :   11,534 items (26.54 KiB)
+-------------------------------------------------------------------------------------------------------
+input 1/1          :   'float_input' (domain:activations/**default**)
+                   :   9 items, 36 B, ai_float, float, (1,1,9)
+output 1/1         :   'variable' (domain:activations/**default**)
+                   :   1 items, 4 B, ai_float, float, (1,1,1)
+macc               :   500
+weights (ro)       :   20,972 B (20.48 KiB) (1 segment) / -25,164(-54.5%) vs float model
+activations (rw)   :   40 B (40 B) (1 segment) *
+ram (total)        :   40 B (40 B) = 40 + 0 + 0
+-------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers can be used from the activations buffer
+
+Model name - modelo_confort ['float_input'] ['variable']
+------ --------------------------------------------------------- --------------- --------------- ------ -------------- --- ---------------- -------- ------------------------------------
+m_id   layer (type,original)                                     oshape          param/size        macc   connected to   | c_size           c_macc   c_type
+------ --------------------------------------------------------- --------------- --------------- ------ -------------- --- ---------------- -------- ------------------------------------
+0      float_input (Input, )                                     [h:1,h:1,c:9]                                           |
+------ --------------------------------------------------------- --------------- --------------- ------ -------------- --- ---------------- -------- ------------------------------------
+1      variable (TreeEnsembleRegressor, TreeEnsembleRegressor)   [h:1,h:1,c:1]   11,534/27,182      500    float_input   | -6,210(-22.8%)            tree_ensemble_regressor_of32[o][0]
+------ --------------------------------------------------------- --------------- --------------- ------ -------------- --- ---------------- -------- ------------------------------------
+model/c-model: macc=500/500  weights=27,182/20,972 -6,210(-22.8%) activations=--/40 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : modelo_confort
+c-name                : network
+c-node #              : 1
+c-array #             : 13
+activations size      : 40 (1 segment)
+weights size          : 20972 (1 segment)
+macc                  : 500
+inputs                : ['float_input_output']
+outputs               : ['variable_output']
+
+C-Arrays (13)
+------ --------------------------------- ----------- ------------------------- ---------------- --------- ---------
+c_id   name (*_array)                    item/size   domain/mem-pool           c-type           fmt       comment
+------ --------------------------------- ----------- ------------------------- ---------------- --------- ---------
+0      variable_target_nodeids           1053/1056   weights/weights           const uint8_t    u8
+1      float_input_output                9/36        activations/**default**   float            float32   /input
+2      variable_output                   1/4         activations/**default**   float            float32   /output
+3      variable_target_weights           1053/4212   weights/weights           const float      float32
+4      variable_base_values              1/4         weights/weights           const float      float32
+5      variable_branch_mode              50/52       weights/weights           const uint8_t    u8
+6      variable_nb_node_by_estimator     50/100      weights/weights           const uint16_t   u16
+7      variable_nb_target_by_estimator   50/100      weights/weights           const uint16_t   u16
+8      variable_nodes_falsenodeids       2056/2056   weights/weights           const uint8_t    u8
+9      variable_nodes_featureids         2056/2056   weights/weights           const uint8_t    u8
+10     variable_nodes_truenodeids        2056/2056   weights/weights           const uint8_t    u8
+11     variable_nodes_values             2056/8224   weights/weights           const float      float32
+12     variable_target_ids               1053/1056   weights/weights           const uint8_t    u8
+------ --------------------------------- ----------- ------------------------- ---------------- --------- ---------
+
+C-Layers (1)
+------ ---------------- ---- -------------------------- ------ ------- ------------------------------------ ------------------
+c_id   name (*_layer)   id   layer_type                 macc   rom     tensors                              shape (array id)
+------ ---------------- ---- -------------------------- ------ ------- ------------------------------------ ------------------
+0      variable         1    tree_ensemble_regressor    500    20972   I: float_input_output                (1,1,9) (1)
+                                                                       W: variable_base_values              (1,) (4)
+                                                                       W: variable_branch_mode              (50,) (5)
+                                                                       W: variable_nb_node_by_estimator     (50,) (6)
+                                                                       W: variable_nb_target_by_estimator   (50,) (7)
+                                                                       W: variable_nodes_falsenodeids       (2056,) (8)
+                                                                       W: variable_nodes_featureids         (2056,) (9)
+                                                                       W: variable_nodes_truenodeids        (2056,) (10)
+                                                                       W: variable_nodes_values             (2056,) (11)
+                                                                       W: variable_target_ids               (1053,) (12)
+                                                                       W: variable_target_nodeids           (1053,) (0)
+                                                                       W: variable_target_weights           (1053,) (3)
+                                                                       O: variable_output                   (1,1,1) (2)
+------ ---------------- ---- -------------------------- ------ ------- ------------------------------------ ------------------
+
+
+
+Number of operations per c-layer
+------- ------ ------------------------------------ ----- ------------- -------- ----------
+c_id    m_id   name (type)                            #op          type   #param   sparsity
+------- ------ ------------------------------------ ----- ------------- -------- ----------
+0       1      variable (tree_ensemble_regressor)     500   smul_f32_u8   11,534     0.5064
+------- ------ ------------------------------------ ----- ------------- -------- ----------
+total                                                 500                 11,534     0.5064
+
+Number of operation types
+---------------- ----- -----------
+operation type       #           %
+---------------- ----- -----------
+smul_f32_u8        500      100.0%
+
+Complexity report (model)
+------ ---------- ------------------------- ------------------------- ------
+m_id   name       c_macc                    c_rom                     c_id
+------ ---------- ------------------------- ------------------------- ------
+1      variable   |||||||||||||||| 100.0%   |||||||||||||||| 100.0%   [0]
+------ ---------- ------------------------- ------------------------- ------
+macc=500 weights=20,972 act=40 ram_io=0
+
+ Requested memory size per segment ("stm32f4" series)
+ ----------------------------- ------- -------- ------- -----
+ module                           text   rodata    data   bss
+ ----------------------------- ------- -------- ------- -----
+ NetworkRuntime810_CM4_GCC.a     6,288        0       0     0
+ network.o                         640        8   1,360   116
+ network_data.o                     56       48      88     0
+ lib (toolchain)*                    0        0       0     0
+ ----------------------------- ------- -------- ------- -----
+ RT total**                      6,984       56   1,448   116
+ ----------------------------- ------- -------- ------- -----
+ *weights*                           0   20,976       0     0
+ *activations*                       0        0       0    40
+ *io*                                0        0       0     0
+ ----------------------------- ------- -------- ------- -----
+ TOTAL                           6,984   21,032   1,448   156
+ ----------------------------- ------- -------- ------- -----
+ *  toolchain objects (libm/libgcc*)
+ ** RT - AI runtime objects (kernels+infrastructure)
+
+  Summary per memory device type
+  --------------------------------------------
+  .\device      FLASH       %     RAM       %
+  --------------------------------------------
+  RT total      8,488   28.8%   1,564   97.5%
+  --------------------------------------------
+  TOTAL        29,464           1,604
+  --------------------------------------------
+
+
+Generated files (7)
+----------------------------------------------------------------------------------------
+/tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output/network_config.h
+/tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output/network.h
+/tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output/network.c
+/tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output/network_data_params.h
+/tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output/network_data_params.c
+/tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output/network_data.h
+/tmp/stm32ai_service/dc5ba576-f60f-49e5-839b-4cdcce4d4f9c/output/network_data.c
