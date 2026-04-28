@@ -2931,7 +2931,7 @@ PLANTUML_JAR_PATH      = "C:/Users/jorge/Desktop/plantuml/plantuml-1.2026.2.jar"
 # When using PlantUML, the PLANTUML_CFG_FILE tag can be used to specify a
 # configuration file for PlantUML.
 
-PLANTUML_CFG_FILE      = 
+PLANTUML_CFG_FILE      =
 
 # When using PlantUML, the specified paths are searched for files specified by
 # the !include statement in a PlantUML block.

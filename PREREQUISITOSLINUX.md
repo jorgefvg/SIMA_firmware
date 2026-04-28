@@ -65,7 +65,7 @@ Ejecuta los siguientes comandos dentro de la terminal bash:
 - Instalación de Ruby (requerido por Ceedling) y Gcovr (para reportes de cobertura)
   ```
   sudo apt-get install ruby gcovr
-  ```  
+  ```
 - Instalación de Ceedling mediante RubyGems
   ```
   sudo gem install ceedling
